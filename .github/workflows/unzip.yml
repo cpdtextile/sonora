@@ -21,6 +21,8 @@ jobs:
         run: |
           if [ -f "SONORA-android.zip" ]; then
             unzip -o SONORA-android.zip -d temp_extract
+            # Hapus workflow di dalam ZIP agar tidak ditolak GITHUB_TOKEN
+            rm -rf temp_extract/SONORA/.github/workflows temp_extract/.github/workflows
             if [ -d "temp_extract/SONORA" ]; then
               cp -rf temp_extract/SONORA/. .
             else

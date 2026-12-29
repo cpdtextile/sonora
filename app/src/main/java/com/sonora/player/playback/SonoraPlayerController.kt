@@ -102,8 +102,36 @@ class SonoraPlayerController(
 
     private fun syncState() {
         val p = controller ?: return
-        val currentId = p.currentMediaItem?.mediaId?.toLongOrNull()
-        val track = _state.value.queue.firstOrNull { it.id == currentId } ?: _state.value.currentTrack
+        val mediaItem = p.currentMediaItem
+        val currentId = mediaItem?.mediaId?.toLongOrNull()
+
+        val track = if (currentId != null) {
+            _state.value.queue.firstOrNull { it.id == currentId }
+                ?: mediaItem.mediaMetadata.let { meta ->
+                    Track(
+                        id = currentId,
+                        title = meta.title?.toString() ?: "Unknown Title",
+                        artist = meta.artist?.toString() ?: "Unknown Artist",
+                        album = meta.albumTitle?.toString() ?: "Unknown Album",
+                        albumArtist = meta.albumArtist?.toString(),
+                        genre = null,
+                        durationMs = p.duration.coerceAtLeast(0L),
+                        trackNumber = null,
+                        year = null,
+                        sizeBytes = 0L,
+                        mimeType = null,
+                        bitrate = null,
+                        sampleRate = null,
+                        uriString = mediaItem.localConfiguration?.uri?.toString() ?: "",
+                        albumArtUri = meta.artworkUri?.toString(),
+                        folderPath = "Local Storage",
+                        dateAddedSec = 0L
+                    )
+                }
+        } else {
+            null
+        }
+
         val repeat = when (p.repeatMode) {
             Player.REPEAT_MODE_ONE -> RepeatMode.ONE
             Player.REPEAT_MODE_ALL -> RepeatMode.ALL

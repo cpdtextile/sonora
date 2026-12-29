@@ -52,6 +52,9 @@ import com.sonora.player.ui.components.SleepTimerDialog
 import com.sonora.player.ui.components.TrackInfoDialog
 import com.sonora.player.ui.components.formatDuration
 import com.sonora.player.viewmodel.SonoraViewModel
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+
 
 @Composable
 fun NowPlayingScreen(

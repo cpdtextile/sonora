@@ -100,7 +100,7 @@ fun SearchScreen(viewModel: SonoraViewModel) {
             }
         } else if (query.isNotBlank() && results.isEmpty()) {
             Text(
-                text = "No matching local tracks for "$query".",
+                text = "No matching local tracks for \"$query\".",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(24.dp)
